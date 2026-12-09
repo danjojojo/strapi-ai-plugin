@@ -19,6 +19,17 @@ const chats = ({ strapi }: { strapi: Core.Strapi }) => ({
         },
       });
   },
+  async getChat(ctx: Context) {
+    const { chatUid } = ctx.params;
+    ctx.body = await strapi.plugin('strapi-ai-plugin').service('chats').getChat(chatUid);
+  },
+  async createChat(ctx: Context) {
+    const body = ctx.request.body;
+    ctx.body = await strapi
+      .plugin('strapi-ai-plugin')
+      .service('chats')
+      .createChat({ data: { title: body.title } });
+  },
 });
 
 export default chats;

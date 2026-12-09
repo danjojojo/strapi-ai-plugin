@@ -5,7 +5,7 @@ import { useRouting } from './useRouting';
 
 export function useChats() {
   const { chatUid } = useRouting();
-  const { fetchChats } = chatsService();
+  const { fetchChats, fetchChat } = chatsService();
 
   const [chats, setChats] = useState<Chat[] | null>(null);
   const [selectedChat, setSelectedChat] = useState<Chat | null>(null);

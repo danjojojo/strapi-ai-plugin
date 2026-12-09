@@ -5,10 +5,6 @@ export interface QueryParams {
   pageSize?: number;
 }
 
-export interface RequestParams {
-  query: QueryParams;
-}
-
 export interface ResponseData {
   id: number;
   documentId: string;
@@ -22,7 +18,7 @@ export interface ResponseMeta {
   total: number;
 }
 
-export interface Response<T extends ResponseData> {
+export interface PaginatedResponse<T extends ResponseData> {
   data: T[];
   meta: ResponseMeta;
 }
