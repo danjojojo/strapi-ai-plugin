@@ -1,15 +1,16 @@
 import { type ChangeEvent, useEffect, useRef, useState } from 'react';
 import { TEXTAREA } from '../constants';
-import { useChatContext } from '../provider/ChatProvider';
+import { useMessageContext } from '../provider/MessageProvider';
 import { useRouting } from './useRouting';
 import { useDraftContext } from '../provider/DraftProvider';
 
 export function useTextarea() {
-  const ref = useRef<HTMLTextAreaElement>(null);
-  const { chatUid } = useRouting();
   const draft = useDraftContext();
+  const { chatUid } = useRouting();
+  const { allowedToSend, message, setMessage, submitMessage } = useMessageContext();
+
+  const ref = useRef<HTMLTextAreaElement>(null);
   const [textAreaVariant, setTextAreaVariant] = useState<'default' | 'tall'>('default');
-  const { allowedToSend, message, setMessage, submitMessage } = useChatContext();
 
   const textareaHeight = {
     update: () => {

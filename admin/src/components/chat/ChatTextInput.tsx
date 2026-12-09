@@ -1,7 +1,7 @@
 import { Box, Textarea } from '@strapi/design-system';
 import styled from 'styled-components';
 import { TEXTAREA } from '../../constants';
-import { useChatContext } from '../../provider/ChatProvider';
+import { useMessageContext } from '../../provider/MessageProvider';
 import { useTextareaContext } from '../../provider/TextAreaProvider';
 
 const StyledBox = styled(Box)`
@@ -20,7 +20,7 @@ const StyledBox = styled(Box)`
 `;
 
 export function ChatTextInput() {
-  const { message } = useChatContext();
+  const { message } = useMessageContext();
   const { ref, onResize, onEnter } = useTextareaContext();
 
   return (
