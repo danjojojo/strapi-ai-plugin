@@ -1,11 +1,17 @@
+import type { ChildrenWrapper } from '../types/ui.types';
 import { ChatProvider } from './ChatProvider';
 import { ChatsProvider } from './ChatsProvider';
-import type { ChildrenWrapper } from '../types/ui.types';
+import { DraftProvider } from './DraftProvider';
+import { TextareaProvider } from './TextAreaProvider';
 
 export function AppProvider({ children }: ChildrenWrapper) {
   return (
-    <ChatsProvider>
-      <ChatProvider>{children}</ChatProvider>
-    </ChatsProvider>
+    <DraftProvider>
+      <ChatsProvider>
+        <ChatProvider>
+          <TextareaProvider>{children}</TextareaProvider>
+        </ChatProvider>
+      </ChatsProvider>
+    </DraftProvider>
   );
 }

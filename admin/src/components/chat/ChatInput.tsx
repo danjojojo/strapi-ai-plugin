@@ -3,13 +3,12 @@ import { ChatButtons } from './ChatButtons';
 import { ChatTextInput } from './ChatTextInput';
 import styled from 'styled-components';
 import { Theme } from '../../types/ui.types';
+import { useTextareaContext } from '../../provider/TextAreaProvider';
 
 const Wrapper = styled(Flex)<{ $align: 'bottom' | 'center' }>`
   background-color: ${({ theme }: Theme) => theme.colors.neutral0};
-  flex-direction: column;
   gap: 8px;
   width: 100%;
-  align-items: flex-end;
   border-radius: 8px;
   position: ${({ $align }) => ($align === 'bottom' ? 'absolute' : undefined)};
   bottom: ${({ $align }) => ($align === 'bottom' ? '16px' : undefined)};
@@ -27,8 +26,13 @@ interface ChatInputProps {
 }
 
 export function ChatInput({ align = 'center' }: ChatInputProps) {
+  const { textAreaVariant } = useTextareaContext();
   return (
-    <Wrapper $align={align}>
+    <Wrapper
+      $align={align}
+      direction={textAreaVariant === 'default' ? 'row' : 'column'}
+      alignItems={textAreaVariant === 'default' ? 'center' : 'flex-end'}
+    >
       <ChatTextInput />
       <ButtonsWrapper>
         <ChatButtons />

@@ -1,5 +1,6 @@
-import { createContext, useContext, type ReactNode } from 'react';
+import { createContext, useContext } from 'react';
 import { useChats } from '../hooks/useChats';
+import type { ChildrenWrapper } from '../types/ui.types';
 
 const ChatsContext = createContext<ReturnType<typeof useChats> | undefined>(undefined);
 
@@ -11,7 +12,7 @@ export function useChatsContext() {
   return context;
 }
 
-export function ChatsProvider({ children }: { children: ReactNode }) {
+export function ChatsProvider({ children }: ChildrenWrapper) {
   const value = useChats();
   return <ChatsContext.Provider value={value}>{children}</ChatsContext.Provider>;
 }
