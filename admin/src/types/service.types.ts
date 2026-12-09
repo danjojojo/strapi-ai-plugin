@@ -1,4 +1,9 @@
-import type { Chat } from './data.types';
-import type { Response } from './fetch.types';
+import type { Chat, Message } from './data.types';
+import type { PaginatedResponse } from './fetch.types';
 
-export type ChatsResponse = Response<Chat>;
+export type ChatsResponse = PaginatedResponse<Chat>;
+export type MessagesResponse = PaginatedResponse<Message>;
+
+export interface ChatResponse extends Chat {
+  messages: Message[];
+}

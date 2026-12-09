@@ -9,5 +9,21 @@ export default {
         policies: [],
       },
     },
+    {
+      method: 'GET',
+      path: '/chats/:chatUid',
+      handler: 'chats.getChat',
+      config: {
+        policies: [],
+      },
+    },
+    {
+      method: 'POST',
+      path: '/chats',
+      handler: 'chats.createChat',
+      config: {
+        policies: [],
+      },
+    },
   ],
 };

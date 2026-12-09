@@ -5,6 +5,11 @@ export interface QueryParams {
   pageSize: number;
 }
 
+export interface UrlParams {
+  chatUid: string;
+}
+
 export interface RequestParams {
   query: QueryParams;
+  params?: UrlParams;
 }
