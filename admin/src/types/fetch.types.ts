@@ -22,3 +22,11 @@ export interface PaginatedResponse<T extends ResponseData> {
   data: T[];
   meta: ResponseMeta;
 }
+
+export interface FetchState {
+  loading: boolean;
+  error?: {
+    status?: number;
+    message: string;
+  };
+}
