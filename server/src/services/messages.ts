@@ -14,7 +14,7 @@ const messages = ({ strapi }: { strapi: Core.Strapi }) => ({
 
       const data = await strapi.documents(MESSAGES_API_UID).findMany({
         _q: query._q,
-        sort: query.sort ?? 'createdAt:DESC',
+        sort: query.sort ?? 'createdAt:ASC',
         start: (query.page - 1) * query.pageSize,
         limit: query.pageSize,
         filters: {
@@ -78,7 +78,7 @@ const messages = ({ strapi }: { strapi: Core.Strapi }) => ({
 
       await strapi.documents(MESSAGES_API_UID).create({
         data: {
-          content: llmMessage.content,
+          content: llmMessage,
           contentCategory: 'any',
           messageFrom: 'ai',
           chat: chatUid,
