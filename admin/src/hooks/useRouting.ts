@@ -1,6 +1,7 @@
 import type { MouseEvent } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { stripPath } from '../utils/routing';
+import { appendToChatsPath, stripPath } from '../utils/routing';
+import type { Chat } from '../types/data.types';
 
 export function useRouting() {
   const params = useParams();
@@ -14,8 +15,16 @@ export function useRouting() {
     navigate(stripPath(url));
   };
 
+  const navigateTo = {
+    chats: (chat: Chat | undefined) => {
+      if (!chat) return;
+      overrideNavigate(appendToChatsPath(chat));
+    },
+  };
+
   return {
     chatUid,
     overrideNavigate,
+    navigateTo,
   };
 }
