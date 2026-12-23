@@ -1,7 +1,12 @@
+import {
+  OPENROUTER_API_ENDPOINT,
+  OPENROUTER_API_KEY,
+  OPENROUTER_LLM_ID,
+} from '../../constants';
 import { buildAuthHeader } from '../../helpers/request';
-import { OPENROUTER_API_ENDPOINT, OPENROUTER_API_KEY, OPENROUTER_LLM_ID } from '../../constants';
+import { renderAsSafeOutput } from '../../helpers/string';
 import type { ChatCompletion } from '../../types/llms.types';
-
+import { HTML_GUARDRAIL } from './guardrails';
 interface OpenrouterConstructor {
   apiEndpoint?: string;
   apiToken?: string;
@@ -28,10 +33,10 @@ export class Openrouter {
       });
 
       const result = (await response.json()) as ChatCompletion;
+      console.log('result: ', result);
       const llmResponse = result.choices[0].message;
-      console.log('llmResponse: ', llmResponse);
 
-      return llmResponse;
+      return renderAsSafeOutput(llmResponse.content);
     } catch (error) {
       console.error(error);
       throw new Error(error.message);
@@ -42,6 +47,10 @@ export class Openrouter {
     const body = {
       model: this.llmModel,
       messages: [
+        {
+          role: 'system',
+          content: HTML_GUARDRAIL,
+        },
         {
           role: 'user',
           content,
