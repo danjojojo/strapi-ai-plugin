@@ -6,7 +6,6 @@ export interface QueryParams {
 }
 
 export interface ResponseData {
-  id: number;
   documentId: string;
   createdAt: string;
 }
