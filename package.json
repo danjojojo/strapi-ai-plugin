@@ -31,6 +31,8 @@
     "test:ts:back": "tsc -p server/tsconfig.json"
   },
   "dependencies": {
+    "isomorphic-dompurify": "^4.10.0",
+    "marked": "^18.4.4",
     "openai": "^7.71.0"
   },
   "devDependencies": {
