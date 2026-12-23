@@ -25,5 +25,13 @@ export default {
         policies: [],
       },
     },
+    {
+      method: 'DELETE',
+      path: '/chats/:chatUid',
+      handler: 'chats.deleteChat',
+      config: {
+        policies: [],
+      },
+    },
   ],
 };

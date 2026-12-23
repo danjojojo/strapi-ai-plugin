@@ -1,8 +1,10 @@
 import type { Core } from '@strapi/strapi';
 import { CHAT_API_UID, MESSAGES_API_UID } from '../constants';
 import { getUser } from '../helpers/user';
-import type { CreateChatPayload } from '../types/chats.types';
 import type { RequestParams } from '../types/fetch.types';
+import { LLM } from './llms';
+
+const llm = new LLM('openrouter');
 
 const chats = ({ strapi }: { strapi: Core.Strapi }) => ({
   async getChats({ query }: RequestParams) {
@@ -69,13 +71,18 @@ const chats = ({ strapi }: { strapi: Core.Strapi }) => ({
     }
   },
 
-  async createChat({ data }: CreateChatPayload) {
+  async createChat(content: string) {
     try {
       const user = getUser(strapi);
 
+      // Get the first message from LLM
+      const llmTitle = await llm.sendMessage(
+        `Generate a short chat title using the context of this message: "${content}" `
+      );
+
       const chat = await strapi.documents(CHAT_API_UID).create({
         data: {
-          title: data.chat.title,
+          title: llmTitle,
           user: user.id,
         },
       });
@@ -83,15 +90,34 @@ const chats = ({ strapi }: { strapi: Core.Strapi }) => ({
       if (chat) {
         await strapi.documents(MESSAGES_API_UID).create({
           data: {
-            content: data.message.content,
-            contentCategory: data.message.contentCategory,
-            messageFrom: data.message.messageFrom,
+            content,
+            contentCategory: 'any',
+            messageFrom: 'user',
+            chat: chat.id,
+          },
+        });
+
+        const llmMessage = await llm.sendMessage(content);
+
+        await strapi.documents(MESSAGES_API_UID).create({
+          data: {
+            content: llmMessage,
+            contentCategory: 'any',
+            messageFrom: 'ai',
             chat: chat.id,
           },
         });
       }
 
       return await this.getChat(chat.documentId);
+    } catch (error) {
+      console.error(error);
+    }
+  },
+
+  async deleteChat(chatUid: string) {
+    try {
+      await strapi.documents(CHAT_API_UID).delete({ documentId: chatUid });
     } catch (error) {
       console.error(error);
     }

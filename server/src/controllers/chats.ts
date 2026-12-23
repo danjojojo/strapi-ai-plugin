@@ -25,10 +25,11 @@ const chats = ({ strapi }: { strapi: Core.Strapi }) => ({
   },
   async createChat(ctx: Context) {
     const body = ctx.request.body;
-    ctx.body = await strapi
-      .plugin('strapi-ai-plugin')
-      .service('chats')
-      .createChat({ data: { title: body.title } });
+    ctx.body = await strapi.plugin('strapi-ai-plugin').service('chats').createChat(body.data.message);
+  },
+  async deleteChat(ctx: Context) {
+    const { chatUid } = ctx.params;
+    ctx.body = await strapi.plugin('strapi-ai-plugin').service('chats').createChat(chatUid);
   },
 });
 
