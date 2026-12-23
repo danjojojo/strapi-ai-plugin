@@ -8,10 +8,12 @@ import { useTextareaContext } from '../../provider/TextAreaProvider';
 const Wrapper = styled(Flex)<{ $align: 'bottom' | 'center' }>`
   background-color: ${({ theme }: Theme) => theme.colors.neutral0};
   gap: 8px;
-  width: 100%;
+  width: 70%;
   border-radius: 8px;
   position: ${({ $align }) => ($align === 'bottom' ? 'absolute' : undefined)};
   bottom: ${({ $align }) => ($align === 'bottom' ? '16px' : undefined)};
+  right: ${({ $align }) => ($align === 'bottom' ? '50%' : undefined)};
+  transform: ${({ $align }) => ($align === 'bottom' ? 'translateX(50%)' : undefined)};
 `;
 
 const ButtonsWrapper = styled(Flex)`
