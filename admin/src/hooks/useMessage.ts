@@ -1,17 +1,21 @@
 import { useNotification } from '@strapi/strapi/admin';
 import { useEffect, useState } from 'react';
+import { useChatContext } from '../provider/ChatProvider';
 import { useDraftContext } from '../provider/DraftProvider';
 import { messagesService } from '../services/messages.service';
 import type { FetchState } from '../types/fetch.types';
 import { useRouting } from './useRouting';
+import { chatsService } from '../services/chats.service';
 
 export function useMessage() {
   const draft = useDraftContext();
-  const { chatUid } = useRouting();
+  const { createChat } = chatsService();
   const { sendMessage } = messagesService();
+  const { setFirstMessage } = useChatContext();
   const { toggleNotification } = useNotification();
+  const { chatUid, navigateTo } = useRouting();
 
-  const [message, setMessage] = useState<string>(draft.get() ?? "");
+  const [message, setMessage] = useState<string>(draft.get() ?? '');
   const [sendMessageState, setSendMessageState] = useState<FetchState>({
     loading: false,
     error: undefined,
@@ -45,10 +49,19 @@ export function useMessage() {
         error: undefined,
       });
 
-      toggleNotification({
-        message: `${chatUid ? '[existing chat]:' : '[first chat]:'}  ${message}`,
-        type: 'info',
-      });
+      if (!chatUid) {
+        setFirstMessage(message);
+
+        const newChat = await createChat(message);
+
+        navigateTo.chats(newChat);
+
+      } else {
+        toggleNotification({
+          message: `[existing chat]: ${message}`,
+          type: 'info',
+        });
+      }
 
       resetMessage();
 
