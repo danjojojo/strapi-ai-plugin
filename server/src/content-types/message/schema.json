@@ -1,0 +1,37 @@
+{
+  "kind": "collectionType",
+  "collectionName": "messages",
+  "info": {
+    "singularName": "message",
+    "pluralName": "messages",
+    "displayName": "Messages"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "content": {
+      "type": "text"
+    },
+    "contentCategory": {
+      "type": "enumeration",
+      "enum": [
+        "any"
+      ]
+    },
+    "messageFrom": {
+      "type": "enumeration",
+      "enum": [
+        "user",
+        "ai"
+      ]
+    },
+    "chat": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::strapi-ai-plugin.chat",
+      "inversedBy": "messages"
+    }
+  }
+}
